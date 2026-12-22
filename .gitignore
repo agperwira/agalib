@@ -5,3 +5,16 @@ dist/
 build/
 .pytest_cache/
 .DS_Store
+
+# editor / OS / tooling
+.vscode/
+.idea/
+.claude/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# keluaran lokal (grafik/animasi hasil percobaan)
+*.gif

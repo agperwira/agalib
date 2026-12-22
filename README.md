@@ -2,6 +2,10 @@
 
 Library Python untuk sistem *bio-inspired*, dibangun secara bertahap.
 
+## Dokumentasi
+
+Panduan lengkap (konsep, tutorial, parameter, visualisasi): [docs/README.md](docs/README.md).
+
 ## Struktur
 
 ```
@@ -9,6 +13,7 @@ src/aga_lib/
   core/    # abstraksi bersama (Problem, Result, Optimizer)
   optim/   # algoritma optimasi bio-inspired
   viz.py   # visualisasi (opsional, butuh matplotlib)
+docs/      # dokumentasi dan tutorial (Markdown)
 notebooks/ # notebook uji untuk Google Colab
 ```
 
@@ -16,6 +21,7 @@ notebooks/ # notebook uji untuk Google Colab
 
 - [x] Tahap 1: kerangka + `core` + PSO (Particle Swarm Optimization)
 - [x] Tahap 1b: PSO grup A (`w` menurun, `v_max`, topologi ring, strategi batas) + visualisasi
+- Catatan lengkap: [CHANGELOG.md](CHANGELOG.md)
 - [ ] Tahap 2: PSO untuk ML (`n_jobs`, search space, cache, callback)
 - [ ] Tahap 3: Genetic Algorithm
 - [ ] Tahap 4: ACO, ABC, dst.
