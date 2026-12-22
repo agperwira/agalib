@@ -12,12 +12,36 @@ Objective = Callable[[np.ndarray], float]
 
 @dataclass
 class Result:
-    """Hasil satu kali run optimasi (meminimalkan)."""
+    """Hasil satu kali run optimasi (meminimalkan).
+
+    Grafik (butuh matplotlib) dipanggil hanya saat diminta:
+    `plot()`, `plot_swarm()`, `animate()`.
+    """
 
     best_x: np.ndarray
     best_f: float
     history: list[float] = field(default_factory=list)  # best_f per iterasi
     n_evals: int = 0
+    history_mean: list[float] = field(default_factory=list)  # rata-rata f swarm per iterasi
+    positions: np.ndarray | None = None  # (n_iter+1, n_particles, dim) jika record_positions
+    bounds: np.ndarray | None = None  # (dim, 2)
+    config: dict = field(default_factory=dict)
+    objective: Objective | None = field(default=None, repr=False)
+
+    def plot(self, **kw):
+        """Kurva konvergensi (best_f dan rata-rata swarm)."""
+        from .. import viz
+        return viz.plot_convergence(self, **kw)
+
+    def plot_swarm(self, iteration: int = -1, **kw):
+        """Sebaran partikel pada satu iterasi (butuh record_positions=True)."""
+        from .. import viz
+        return viz.plot_swarm(self, iteration=iteration, **kw)
+
+    def animate(self, **kw):
+        """Animasi pergerakan swarm (butuh record_positions=True)."""
+        from .. import viz
+        return viz.animate(self, **kw)
 
 
 class Optimizer(ABC):
